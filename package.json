@@ -42,6 +42,9 @@
         "dmg"
       ]
     },
+    "dmg": {
+      "artifactName": "Glean.${ext}"
+    },
     "files": [
       "dist/**/*",
       "electron/**/*",
