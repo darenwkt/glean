@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glean — Minimalist macOS Clipboard History Manager</title>
+  <meta name="description" content="Glean is an open-source, Spotlight-style clipboard history manager for macOS. Track 6+ months of history, search instantly, and classify code, colors, and URLs.">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="#" class="brand">
+        <img src="logo.svg" alt="Glean Logo" class="brand-logo">
+        <span class="brand-name">Glean</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#demo" class="nav-link">Live Demo</a>
+        <a href="#install" class="nav-link">Install</a>
+        <a href="https://github.com/darenwkt/glean" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">
+          <svg class="icon-github" viewBox="0 0 24 24" width="16" height="16">
+            <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg-glow"></div>
+    <div class="container hero-container">
+      <div class="badge-container">
+        <span class="badge badge-opensource">
+          <span class="badge-dot"></span> Open Source & Local
+        </span>
+      </div>
+      <h1 class="hero-title">Instant search.<br><span class="gradient-text">6 months of memory.</span></h1>
+      <p class="hero-subtitle">
+        A minimalist Spotlight-style clipboard manager for macOS. Track your copy history, classify code, colors, and URLs, and access everything with zero friction.
+      </p>
+      <div class="hero-ctas">
+        <a href="https://github.com/darenwkt/glean/releases/latest/download/Glean.dmg" class="btn btn-primary btn-lg">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 10h3l-4 4-4-4h3V8h2v4z"/>
+          </svg>
+          Download for macOS
+        </a>
+        <a href="https://github.com/darenwkt/glean" class="btn btn-secondary btn-lg" target="_blank" rel="noopener">
+          View on GitHub
+        </a>
+      </div>
+      <p class="mac-hint">Requires macOS 11.0+ (Apple Silicon or Intel)</p>
+    </div>
+  </section>
+
+  <!-- Interactive Demo Section -->
+  <section id="demo" class="demo-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">See it in action</h2>
+        <p class="section-desc">Try the interactive live simulation of the Glean overlay window below. Type to filter, select items, or toggle the layout.</p>
+      </div>
+
+      <!-- App Simulation Box -->
+      <div class="app-simulation">
+        <div class="mac-window-header">
+          <div class="mac-dots">
+            <span class="mac-dot red"></span>
+            <span class="mac-dot yellow"></span>
+            <span class="mac-dot green"></span>
+          </div>
+          <span class="window-title">Glean Overlay Sim (Press ⌥Space in app)</span>
+        </div>
+        <div class="sim-container">
+          <!-- Left side: List -->
+          <div class="sim-sidebar">
+            <div class="sim-search-container">
+              <input type="text" id="sim-search" placeholder="Type to search history..." autocomplete="off">
+              <span class="search-kbd">⌘F</span>
+            </div>
+            
+            <div class="sim-category-filter">
+              <button class="filter-chip active" data-category="all">All</button>
+              <button class="filter-chip" data-category="code">Code</button>
+              <button class="filter-chip" data-category="color">Colors</button>
+              <button class="filter-chip" data-category="url">Links</button>
+            </div>
+
+            <div class="sim-list" id="sim-clip-list">
+              <!-- Dynamically populated -->
+            </div>
+            
+            <div class="sim-status-bar">
+              <span id="sim-stats">5 clips</span>
+              <span>Use <kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
+            </div>
+          </div>
+
+          <!-- Right side: Detail Panel -->
+          <div class="sim-detail" id="sim-detail-pane">
+            <div class="detail-empty">
+              <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 17v-5M12 7h.01"/>
+              </svg>
+              <p>Select a clip to view full details</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Designed for developer velocity</h2>
+        <p class="section-desc">Glean combines a clean user interface with powerful background features to stay lightweight and effective.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon bg-indigo">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3>6-Month History Retention</h3>
+          <p>An automatic database manager stores up to 6 months of copy history safely on disk, auto-cleaning unpinned clips to optimize storage space.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon bg-purple">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <h3>Smart Code & Color Parsing</h3>
+          <p>Auto-detects code syntax, URLs, emails, and hex/rgb/hsl color palettes. Instantly launch links or copy color values to clipboard.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon bg-blue">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <line x1="9" y1="9" x2="15" y2="9"/>
+              <line x1="9" y1="13" x2="15" y2="13"/>
+              <line x1="9" y1="17" x2="11" y2="17"/>
+            </svg>
+          </div>
+          <h3>Spotlight-Style HUD</h3>
+          <p>Toggle the frameless, translucent overlay instantly with custom global shortcuts (`Option+Space`). It stays centered, dark, and elegant.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon bg-pink">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <h3>100% Secure & Local</h3>
+          <p>Your clipboard history is stored exclusively on your machine at `~/Library/Application Support`. Zero analytics tracking, no network calls.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Security & Privacy Section -->
+  <section class="privacy-section">
+    <div class="container privacy-container">
+      <div class="privacy-content">
+        <h2>Your private data remains private.</h2>
+        <p>
+          Unlike modern SaaS clipboard managers that upload your history, text passwords, and keys to their cloud databases, Glean is <strong>completely offline</strong>. The application source code is transparent, open, and audit-friendly.
+        </p>
+        <div class="privacy-features">
+          <div class="privacy-item">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="text-green">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span>Stored entirely in SQLite/Local Files</span>
+          </div>
+          <div class="privacy-item">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="text-green">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span>No telemetry or tracking servers</span>
+          </div>
+          <div class="privacy-item">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="text-green">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span>Fully open-source under MIT License</span>
+          </div>
+        </div>
+      </div>
+      <div class="privacy-graphic">
+        <div class="shield-card">
+          <div class="shield-icon">🛡️</div>
+          <h3>Privacy-First Architecture</h3>
+          <p class="mono-text">storage: local_only</p>
+          <div class="glow-ring"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Installation / Download Section -->
+  <section id="install" class="install-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Install Glean on your Mac</h2>
+        <p class="section-desc">Follow these simple steps to install and start using Glean.</p>
+      </div>
+
+      <div class="install-steps">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Download DMG</h3>
+          <p>Get the latest DMG build installer directly for Apple Silicon or Intel architecture.</p>
+          <a href="https://github.com/darenwkt/glean/releases/latest/download/Glean.dmg" class="btn btn-secondary btn-sm mt-md">Download DMG</a>
+        </div>
+        
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Drag to Applications</h3>
+          <p>Open the downloaded installer and drag <strong>Glean.app</strong> into your Applications folder.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Grant Permissions</h3>
+          <p>Open the app. Grant standard Accessibility permission to allow global hotkeys and auto-paste.</p>
+        </div>
+      </div>
+
+      <div class="source-install">
+        <h3>Building from source?</h3>
+        <p>Clone the repository and build it yourself in seconds:</p>
+        <pre class="code-box"><code>git clone https://github.com/darenwkt/glean.git
+cd glean
+npm install
+npm run package:mac</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <p>&copy; 2026 Glean. Open sourced under the MIT License.</p>
+      <div class="footer-links">
+        <a href="https://github.com/darenwkt/glean" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="https://github.com/darenwkt/glean/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="https://github.com/darenwkt/glean/releases" target="_blank" rel="noopener">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script for interactive demo -->
+  <script src="demo.js"></script>
+</body>
+</html>
