@@ -48,6 +48,14 @@
       "public/icon.icns",
       "public/icon.png",
       "package.json"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "darenwkt",
+        "repo": "glean",
+        "releaseType": "release"
+      }
     ]
   }
 }
